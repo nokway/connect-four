@@ -10,6 +10,19 @@ describe BoardClass do
       end
     end
   end
+  describe '#won' do
+    subject(:board_won) { described_class.new }
+
+    context 'when won on current row' do
+      it 'returns true on won' do
+        board_won.place('Red', [1, 1])
+        board_won.place('Red', [2, 1])
+        board_won.place('Red', [3, 1])
+        board_won.place('Red', [4, 1])
+        expect(board.won_row).to eq(true)
+      end
+    end
+  end
 end
 
 # How do we represent the board?
@@ -22,3 +35,6 @@ end
 # [2, 0, 0, 0, 0]
 # [1, 0, 0, 0, 0]
 # [0, 1, 2, 3, 4]
+#
+#
+# implement valid checker

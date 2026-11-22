@@ -25,6 +25,10 @@ class BoardClass
     hash.key(value)
   end
 
+  def won_down?(board = board_hash)
+    ()
+  end
+
   private
 
   def display
