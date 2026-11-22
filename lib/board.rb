@@ -3,54 +3,25 @@
 require 'byebug'
 # Class for handling board
 class BoardClass
-  attr_accessor :board_hash
+  attr_accessor :board_array
 
   def initialize
-    @board_hash = {}
+    @board_array = []
   end
 
-  def place(color, position_array, board_hash = self.board_hash)
-    board_hash[color] = position_array
+  def place(color, x_val, y_val, board_hash = board_array)
+    board_array.push [color, x_val, y_val]
   end
 
-  def exists?(x_val, y_val, board_hash = self.board_hash)
-    board_hash.each_value do |val|
-      return true if val == [x_val, y_val]
+  def array_coordinates(row_number, color, board = board_array)
+    new_arr = []
 
-      return false
+    board.each do |v|
+      next if v[0] != color
+
+      new_arr.push(v[1, 2]) if v[2] == row_number
     end
-  end
 
-  def get_item(value, hash = board_hash)
-    hash.key(value)
-  end
-
-  def won_on_row?(board = board_hash, row)
-    # check current x index with y value as row
-    # check current plus 1
-    # check current plus 2
-    # check current plus 3
-    # repeat above 4 times such that all for current row are calculated
-  end
-
-  private
-
-  def display
-    # byebug
-    arr = []
-    (1..6).each do |e|
-      (1..7).each do |f|
-        if exists?(f, e)
-          arr.push(get_item([f, e]))
-          next
-        elsif exists?(f, e) == false
-          arr.push([f, e])
-        end
-      end
-    end
+    new_arr
   end
 end
-
-b = BoardClass.new
-b.place('Red', [1, 1])
-b.display

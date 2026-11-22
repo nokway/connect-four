@@ -5,21 +5,26 @@ describe BoardClass do
 
     context 'when placing in a position' do
       it 'updates the position dictionary' do
-        expected_hash = { 'Red' => [1, 1] }
-        expect { board_place.place('Red', [1, 1]) }.to change { board_place.board_hash }.to(expected_hash)
+        expected_array = [['Red', 1, 1]]
+        expect { board_place.place('Red', 1, 1) }.to change { board_place.board_array }.to(expected_array)
       end
     end
   end
-  describe '#won' do
-    subject(:board_won) { described_class.new }
+  describe '#array of coordinates' do
+    subject(:board_coordinates) { described_class.new }
+    context 'when first row is full of Red do ' do
+      it 'puts each coordinate of row into new array' do
+        board_coordinates.place('Red', 1, 1)
+        board_coordinates.place('Red', 2, 1)
+        board_coordinates.place('Red', 3, 1)
+        board_coordinates.place('Red', 4, 1)
+        board_coordinates.place('Red', 5, 1)
+        board_coordinates.place('Red', 6, 1)
+        board_coordinates.place('Red', 7, 1)
 
-    context 'when won on current row' do
-      it 'returns true on won' do
-        board_won.place('Red', [1, 1])
-        board_won.place('Red', [2, 1])
-        board_won.place('Red', [3, 1])
-        board_won.place('Red', [4, 1])
-        expect(board.won_row).to eq(true)
+        row_number = 1
+        expeced_array = [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1]]
+        expect(board_coordinates.array_coordinates(row_number, 'Red')).to eq(expeced_array)
       end
     end
   end
