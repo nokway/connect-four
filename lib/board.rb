@@ -25,8 +25,12 @@ class BoardClass
     hash.key(value)
   end
 
-  def won_down?(board = board_hash)
-    ()
+  def won_on_row?(board = board_hash, row)
+    # check current x index with y value as row
+    # check current plus 1
+    # check current plus 2
+    # check current plus 3
+    # repeat above 4 times such that all for current row are calculated
   end
 
   private
