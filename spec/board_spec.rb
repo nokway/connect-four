@@ -28,6 +28,27 @@ describe BoardClass do
       end
     end
   end
+
+  describe '#filter array of coordinates' do
+    subject(:board_filter) { described_class.new }
+    context 'when we have the row of 2 ' do
+      it 'it removes all the y values ' do
+        board_filter.place('Red', 1, 1)
+        board_filter.place('Red', 2, 1)
+        board_filter.place('Red', 3, 1)
+        board_filter.place('Red', 4, 1)
+        board_filter.place('Red', 5, 1)
+        board_filter.place('Red', 6, 1)
+        board_filter.place('Red', 7, 1)
+
+        row_number = 2
+        board_filter.array_coordinates(row_number, 'Red')
+        expected_filter = [1, 2, 3, 4, 5, 6, 7]
+
+        expect(board_filter.filter).to eq(expected_filter)
+      end
+    end
+  end
 end
 
 # How do we represent the board?
