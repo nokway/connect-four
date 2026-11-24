@@ -24,4 +24,8 @@ class BoardClass
 
     new_arr
   end
+
+  def filter(coordinates_array)
+    coordinates_array.map(&:pop)
+  end
 end

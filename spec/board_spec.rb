@@ -42,10 +42,10 @@ describe BoardClass do
         board_filter.place('Red', 7, 1)
 
         row_number = 2
-        board_filter.array_coordinates(row_number, 'Red')
+        array_coords = board_filter.array_coordinates(row_number, 'Red')
         expected_filter = [1, 2, 3, 4, 5, 6, 7]
 
-        expect(board_filter.filter).to eq(expected_filter)
+        expect(board_filter.filter(array_coords)).to eq(expected_filter)
       end
     end
   end
