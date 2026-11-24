@@ -26,6 +26,6 @@ class BoardClass
   end
 
   def filter(coordinates_array)
-    coordinates_array.map(&:pop)
+    coordinates_array.map { |e| e[0] }
   end
 end

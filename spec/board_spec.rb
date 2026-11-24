@@ -31,21 +31,38 @@ describe BoardClass do
 
   describe '#filter array of coordinates' do
     subject(:board_filter) { described_class.new }
-    context 'when we have the row of 2 ' do
-      it 'it removes all the y values ' do
-        board_filter.place('Red', 1, 1)
-        board_filter.place('Red', 2, 1)
-        board_filter.place('Red', 3, 1)
-        board_filter.place('Red', 4, 1)
-        board_filter.place('Red', 5, 1)
-        board_filter.place('Red', 6, 1)
-        board_filter.place('Red', 7, 1)
+    context 'when we have the row of 2' do
+      it 'it removes all the y values' do
+        board_filter.place('Red', 1, 2)
+        board_filter.place('Red', 2, 2)
+        board_filter.place('Red', 3, 2)
+        board_filter.place('Red', 4, 2)
+        board_filter.place('Red', 5, 2)
+        board_filter.place('Red', 6, 2)
+        board_filter.place('Red', 7, 2)
 
         row_number = 2
         array_coords = board_filter.array_coordinates(row_number, 'Red')
         expected_filter = [1, 2, 3, 4, 5, 6, 7]
 
         expect(board_filter.filter(array_coords)).to eq(expected_filter)
+      end
+    end
+  end
+
+  describe '#find pattern of row' do
+    subject(:board_pattern) { described_class.new }
+    context 'when pattern 1234 is present' do
+      it 'returns true' do
+        board_pattern.place('Red', 1, 1)
+        board_pattern.place('Red', 2, 1)
+        board_pattern.place('Red', 3, 1)
+        board_pattern.place('Red', 4, 1)
+
+        row_number = 1
+        array_coords = board_filter.array_coordinates(row_number, 'Red')
+
+        expect(board_pattern.find_row_pattern(array_coords)).to eq(true) # Alternative would be to return 1234 but that prolly isnt necessary
       end
     end
   end
