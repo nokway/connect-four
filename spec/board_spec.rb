@@ -63,6 +63,9 @@ describe BoardClass do
         array_coords = board_filter.array_coordinates(row_number, 'Red')
 
         expect(board_pattern.find_row_pattern(array_coords)).to eq(true) # Alternative would be to return 1234 but that prolly isnt necessary
+
+        # we could have a big array of patterns on row, and see if any is found, for example
+        # [[1, 2, 3, 4], [2, 3, 4, 5]] etc...
       end
     end
   end
