@@ -28,4 +28,14 @@ class BoardClass
   def filter(coordinates_array)
     coordinates_array.map { |e| e[0] }
   end
+
+  def find_row_pattern(array_coordinates)
+    patterns_row = [[1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [4, 5, 6, 7]]
+    case array_coordinates
+    in [1, 2, 3, 4, *]
+      true
+    in [2, 3, 4, 5, *]
+      true
+    end
+  end
 end
