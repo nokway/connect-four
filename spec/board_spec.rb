@@ -60,9 +60,9 @@ describe BoardClass do
         board_pattern.place('Red', 4, 1)
 
         row_number = 1
-        array_coords = board_filter.array_coordinates(row_number, 'Red')
-
-        expect(board_pattern.find_row_pattern(array_coords)).to eq(true) # Alternative would be to return 1234 but that prolly isnt necessary
+        array_coords = board_pattern.array_coordinates(row_number, 'Red')
+        new_coords = board_pattern.filter(array_coords)
+        expect(board_pattern.find_row_pattern(new_coords)).to eq(true) # Alternative would be to return 1234 but that prolly isnt necessary
 
         # we could have a big array of patterns on row, and see if any is found, for example
         # [[1, 2, 3, 4], [2, 3, 4, 5]] etc...

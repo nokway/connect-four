@@ -30,12 +30,16 @@ class BoardClass
   end
 
   def find_row_pattern(array_coordinates)
-    patterns_row = [[1, 2, 3, 4], [2, 3, 4, 5], [3, 4, 5, 6], [4, 5, 6, 7]]
     case array_coordinates
     in [1, 2, 3, 4, *]
-      true
-    in [2, 3, 4, 5, *]
-      true
+      return true
+    in [*, 2, 3, 4, 5, _, _, _]
+      return true
+    in [*, 3, 4, 5, 6, _]
+      return true
+    in [*, 4, 5, 6, 7]
+      return true
     end
+    false
   end
 end
