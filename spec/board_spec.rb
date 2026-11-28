@@ -69,6 +69,22 @@ describe BoardClass do
       end
     end
   end
+
+  describe '#find_down_right' do
+    subject(:board_downright) { described_class.new }
+    context 'when there is down right pattern on [0, 3]' do
+      it 'returns true' do
+        board_pattern.place('Red', 0, 3)
+        board_pattern.place('Red', 1, 2)
+        board_pattern.place('Red', 2, 1)
+        board_pattern.place('Red', 3, 0)
+
+        board_array = board_array.instance_variable_get(:@board_array)
+
+        expect(board_downright.find_downright(board_array)).to eq(true) # Row or nah?
+      end
+    end
+  end
 end
 
 # How do we represent the board?
