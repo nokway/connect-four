@@ -62,4 +62,8 @@ class BoardClass
 end
 
 # I want to be able to see if there is down right by doing, 
-# by seeing directly if that pattern of down right exists  with accessing row and column in board array  
+# by seeing directly if that pattern of down right exists  with accessing row and column in board array 
+#[
+#[1, 2, 3], # this is showing the values of the Y axis, so that we get the right column when doing board[x, y]
+#[4, 5, 6]
+# ]
