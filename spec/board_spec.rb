@@ -85,6 +85,15 @@ describe BoardClass do
       end
     end
   end
+
+  describe '#convert to coordinate-system' do
+    subject(:board_convert) { described_class.new }
+    context 'when we have a unconverted array of elements and positions' do
+      it 'converts it to coordinate system format' do
+        expected_array = [%w[Red Red Red Red], [0, 1, 2, 3, 4, 5]]
+      end
+    end
+  end
 end
 
 # How do we represent the board?
