@@ -5,10 +5,10 @@ module Populate_board
   def nil_converted
     new_arr = []
     other_new_arr = []
-    (1..7).each do |_v|
+    (0..6).each do |x|
       other_new_arr = []
-      (1..6).each do |_v|
-        other_new_arr.push(nil)
+      (0..5).each do |v|
+        other_new_arr.push(v)
       end
       new_arr.push(other_new_arr)
     end

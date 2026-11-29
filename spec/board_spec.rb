@@ -17,13 +17,10 @@ describe BoardClass do
     subject(:board_won_row) { described_class.new }
     context 'when second row has 4 red in a row ' do
       it 'returns true' do
-        board_coordinates.place('Red', 1, 1)
-        board_coordinates.place('Red', 2, 1)
-        board_coordinates.place('Red', 3, 1)
-        board_coordinates.place('Red', 4, 1)
-        board_coordinates.place('Red', 5, 1)
-        board_coordinates.place('Red', 6, 1)
-        board_coordinates.place('Red', 7, 1)
+        board_won_row.place('Red', 2, 2)
+        board_won_row.place('Red', 2, 3)
+        board_won_row.place('Red', 2, 4)
+        board_won_row.place('Red', 2, 5)
 
         expect(board_won_row.won_row_red?).to eq(true)
       end
@@ -31,6 +28,12 @@ describe BoardClass do
 
     context 'when second row has 4 blue in a row' do
       it 'returns true' do
+        board_won_row.place('Blue', 2, 2)
+        board_won_row.place('Blue', 2, 3)
+        board_won_row.place('Blue', 2, 4)
+        board_won_row.place('Blue', 2, 5)
+
+        expect(board_won_row.won_row_blue?).to eq(true)
       end
     end
   end

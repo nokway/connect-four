@@ -9,3 +9,5 @@ gem "rubocop", "~> 1.92"
 gem "rubocop-rspec", "~> 3.10"
 
 gem "pry-byebug", "~> 3.12"
+
+gem "rspec", "~> 3.13"

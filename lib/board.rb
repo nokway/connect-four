@@ -17,7 +17,14 @@ class BoardClass
 
   def won_row_red?(board_array = self.board_array)
     case board_array
-    in [[*, 'Red', 'Red', 'Red', 'Red', *]]
+    in [*, [*, 'Red', 'Red', 'Red', 'Red', *], *]
+      true
+    end
+  end
+
+  def won_row_blue?(board_array = self.board_array)
+    case board_array
+    in [*, [*, 'Blue', 'Blue', 'Blue', 'Blue', *], *]
       true
     end
   end
@@ -30,4 +37,4 @@ end
 # [4, 5, 6]
 # ]
 
-  #*, 'Red', 'Red', 'Red', 'Red', *
+# *, 'Red', 'Red', 'Red', 'Red', *
