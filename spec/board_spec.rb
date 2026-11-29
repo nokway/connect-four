@@ -37,6 +37,20 @@ describe BoardClass do
       end
     end
   end
+
+  describe '#won on down right' do
+    subject(:board_down_right) { described_class.new }
+    context 'when there is a down right win for red' do
+      it 'returns true' do
+        board_down_right.place('Red', 0, 5)
+        board_down_right.place('Red', 1, 4)
+        board_down_right.place('Red', 2, 3)
+        board_down_right.place('Red', 3, 2)
+
+        expect(board_down_right.won_downright?('Red')).to eq(true)
+      end
+    end
+  end
 end
 
 # How do we represent the board?

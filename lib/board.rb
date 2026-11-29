@@ -28,6 +28,16 @@ class BoardClass
       true
     end
   end
+
+  def won_downright?(color)
+    (0..3).each do |x|
+      5.downto(1) do |y|
+        next unless board_array[x][y] == color
+
+        return board_array[x + 1][y - 1] == color && board_array[x + 2][y - 2] == color && board_array[x + 3][y - 3] == color
+      end
+    end
+  end
 end
 
 # I want to be able to see if there is down right by doing,
