@@ -40,6 +40,15 @@ describe BoardClass do
       end
     end
   end
+
+  describe '#won on down left' do
+    subject(:board_down_left) { described_class.new }
+    context 'when there is a down left win for red ' do
+      it 'returns true' do
+        board_down_left.place('Red')
+      end
+    end
+  end
 end
 
 # How do we represent the board?
