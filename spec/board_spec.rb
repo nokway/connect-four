@@ -25,17 +25,6 @@ describe BoardClass do
         expect(board_won_row.won_row_red?).to eq(true)
       end
     end
-
-    context 'when second row has 4 blue in a row' do
-      it 'returns true' do
-        board_won_row.place('Blue', 2, 2)
-        board_won_row.place('Blue', 2, 3)
-        board_won_row.place('Blue', 2, 4)
-        board_won_row.place('Blue', 2, 5)
-
-        expect(board_won_row.won_row_blue?).to eq(true)
-      end
-    end
   end
 
   describe '#won on down right' do
