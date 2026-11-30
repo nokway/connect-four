@@ -22,7 +22,7 @@ class BoardClass
     end
   end
 
-  # Could try grouping the won methods under a class or module
+  # Could try grouping the won methods under a class or module and having one won method in board
 
   def won_row_blue?(board_array = self.board_array)
     case board_array
