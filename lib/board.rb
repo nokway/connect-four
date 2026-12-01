@@ -35,12 +35,26 @@ class BoardClass
     board_array[x_arg + 1][y_arg - 1] == color && board_array[x_arg + 2][y_arg - 2] == color && board_array[x_arg + 3][y_arg - 3] == color
   end
 
+  def down_left_four?(x_arg, y_arg, board_array, color)
+    board_array[x_arg - 1][y_arg - 1] == color && board_array[x_arg - 2][y_arg - 2] == color && board_array[x_arg - 3][y_arg - 3] == color
+  end
+
   def won_downright?(color)
     (0..3).each do |x|
-      5.downto(1) do |y|
+      5.downto(3) do |y|
         next unless board_array[x][y] == color
 
         return down_right_four?(x, y, board_array, 'Red')
+      end
+    end
+  end
+
+  def won_downleft?(color)
+    6.downto(3) do |x|
+      5.downto(3) do |y|
+        next unless board_array[x][y] == color
+
+        return down_left_four?(x, y, board_array, 'Red')
       end
     end
   end
