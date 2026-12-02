@@ -54,6 +54,20 @@ describe BoardClass do
       end
     end
   end
+
+  describe '#won on column' do
+    subject(:board_column) { described_class.new }
+    context 'when four in row on 0:th column' do
+      it 'returns true' do
+        board_column.place('Red', 0, 5)
+        board_column.place('Red', 0, 4)
+        board_column.place('Red', 0, 3)
+        board_column.place('Red', 0, 2)
+
+        expect(board_column.won_column?('Red', 0)).to eq(true)
+      end
+    end
+  end
 end
 
 # How do we represent the board?

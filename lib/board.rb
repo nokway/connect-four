@@ -35,8 +35,23 @@ class BoardClass
     board_array[x_arg + 1][y_arg - 1] == color && board_array[x_arg + 2][y_arg - 2] == color && board_array[x_arg + 3][y_arg - 3] == color
   end
 
+  def straight_down?(x_arg, y_arg, board_array, color)
+    board_array[x_arg][y_arg - 1] == color && board_array[x_arg][y_arg - 2] == color && board_array[x_arg][y_arg - 3] == color
+  end
+
   def down_left_four?(x_arg, y_arg, board_array, color)
     board_array[x_arg - 1][y_arg - 1] == color && board_array[x_arg - 2][y_arg - 2] == color && board_array[x_arg - 3][y_arg - 3] == color
+  end
+
+  def won_column?(color, column)
+    5.downto(3) do |y|
+      next unless board_array[column][y]
+
+      break if straight_down?(column, y, board_array, color)
+
+      return false
+    end
+    true
   end
 
   def won_downright?(color)
@@ -66,5 +81,7 @@ end
 # [1, 2, 3], # this is showing the values of the Y axis, so that we get the right column when doing board[x, y]
 # [4, 5, 6]
 # ]
+#
+#
 
 # *, 'Red', 'Red', 'Red', 'Red', *
