@@ -2,14 +2,14 @@
 
 # Class determining whether game won or not
 class WonGame
-  def won_row_red?(board_array = self.board_array)
+  def won_row_red?(board_array)
     case board_array
     in [*, [*, 'Red', 'Red', 'Red', 'Red', *], *]
       true
     end
   end
 
-  def won_row_blue?(board_array = self.board_array)
+  def won_row_blue?(board_array)
     case board_array
     in [*, [*, 'Blue', 'Blue', 'Blue', 'Blue', *], *]
       true
@@ -28,7 +28,7 @@ class WonGame
     board_array[x_arg - 1][y_arg - 1] == color && board_array[x_arg - 2][y_arg - 2] == color && board_array[x_arg - 3][y_arg - 3] == color
   end
 
-  def won_column?(color, column)
+  def won_column?(color, column, board_array)
     5.downto(3) do |y|
       next unless board_array[column][y]
 
@@ -39,7 +39,7 @@ class WonGame
     true
   end
 
-  def won_downright?(color)
+  def won_downright?(color, board_array)
     (0..3).each do |x|
       5.downto(3) do |y|
         next unless board_array[x][y] == color
@@ -49,7 +49,7 @@ class WonGame
     end
   end
 
-  def won_downleft?(color)
+  def won_downleft?(color, board_array)
     6.downto(3) do |x|
       5.downto(3) do |y|
         next unless board_array[x][y] == color

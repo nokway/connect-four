@@ -14,17 +14,4 @@ class BoardClass
   def place(color, x_val, y_val, board_array = self.board_array)
     board_array[x_val][y_val] = color
   end
-
-  # Could try grouping the won methods under a class or module and having one won method in board
 end
-
-# I want to be able to see if there is down right by doing,
-# by seeing directly if that pattern of down right exists  with accessing row and column in board array
-# [
-# [1, 2, 3], # this is showing the values of the Y axis, so that we get the right column when doing board[x, y]
-# [4, 5, 6]
-# ]
-#
-#
-
-# *, 'Red', 'Red', 'Red', 'Red', *
