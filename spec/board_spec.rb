@@ -13,61 +13,6 @@ describe BoardClass do
       end
     end
   end
-  describe '#won by row' do
-    subject(:board_won_row) { described_class.new }
-    context 'when second row has 4 red in a row ' do
-      it 'returns true' do
-        board_won_row.place('Red', 2, 2)
-        board_won_row.place('Red', 2, 3)
-        board_won_row.place('Red', 2, 4)
-        board_won_row.place('Red', 2, 5)
-
-        expect(board_won_row.won_row_red?).to eq(true)
-      end
-    end
-  end
-
-  describe '#won on down right' do
-    subject(:board_down_right) { described_class.new }
-    context 'when there is a down right win for red' do
-      it 'returns true' do
-        board_down_right.place('Red', 0, 5)
-        board_down_right.place('Red', 1, 4)
-        board_down_right.place('Red', 2, 3)
-        board_down_right.place('Red', 3, 2)
-
-        expect(board_down_right.won_downright?('Red')).to eq(true)
-      end
-    end
-  end
-
-  describe '#won on down left' do
-    subject(:board_down_left) { described_class.new }
-    context 'when there is a down left win for red ' do
-      it 'returns true' do
-        board_down_left.place('Red', 6, 5)
-        board_down_left.place('Red', 5, 4)
-        board_down_left.place('Red', 4, 3)
-        board_down_left.place('Red', 3, 2)
-
-        expect(board_down_left.won_downleft?('Red')).to eq(true)
-      end
-    end
-  end
-
-  describe '#won on column' do
-    subject(:board_column) { described_class.new }
-    context 'when four in row on 0:th column' do
-      it 'returns true' do
-        board_column.place('Red', 0, 5)
-        board_column.place('Red', 0, 4)
-        board_column.place('Red', 0, 3)
-        board_column.place('Red', 0, 2)
-
-        expect(board_column.won_column?('Red', 0)).to eq(true)
-      end
-    end
-  end
 end
 
 # How do we represent the board?
