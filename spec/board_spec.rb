@@ -13,6 +13,22 @@ describe BoardClass do
       end
     end
   end
+  describe '#valid' do
+    subject(:board_valid) { described_class.new }
+    context 'when a move is placed on an occupied position' do
+      it 'returns false' do
+        board_valid.place('Red', 2, 3)
+
+        expect(board_valid.valid_move?(2, 3, board_valid.board_array)).to eq false
+      end
+    end
+
+    context 'when a move is placed on a non-occupied position' do
+      it 'returns true' do
+        expect(board_valid.valid_move?(3, 3, board_valid.board_array)).to eq true
+      end
+    end
+  end
 end
 
 # How do we represent the board?
