@@ -19,8 +19,20 @@ class GameClass
       won_manager.won_row_red?(board_manager.board_array, player_input[2])
   end
 
+  def handle_input
+    loop do
+      input = player_manager.input
+      return input if board_manager.valid_move?(input[0], input[1]) == false
+
+      next
+    end
+  end
+
   def play
-    choice = board_manager.valid_move?(player_manager.input)
+    until 
+    choice = handle_input
+    board_manager.place(player_manager.current_player, choice[0], choice[1], board_manager.board_array)
+
   end
 end
 
