@@ -7,14 +7,14 @@ describe WonGame do
   subject(:game_won_row) { described_class.new }
   describe '#won by row' do
     let(:board) { BoardClass.new }
-    context 'when second row has 4 red in a row ' do
+    context 'when the 4 row has red ' do
       it 'returns true' do
         board.place('Red', 0, 4)
         board.place('Red', 1, 4)
         board.place('Red', 2, 4)
         board.place('Red', 3, 4)
 
-        expect(game_won_row.won_row_red?(board.board_array, 4)).to eq(true)
+        expect(game_won_row.won_row?('Red', board.board_array, 4)).to eq(true)
       end
     end
 
@@ -50,7 +50,7 @@ describe WonGame do
         board.place('Red', 0, 3)
         board.place('Red', 0, 2)
 
-        expect(game_won_column.won_column_red?(board.board_array)).to eq true
+        expect(game_won_column.won_column?(board.board_array, 'Red')).to eq true
       end
     end
   end
