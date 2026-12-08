@@ -49,4 +49,4 @@ end
 
 
 # TODO:
-# SET UP THE TEST FOR THE COLOR AS ARGUMENT INSTEAD OF INDIVIUDAL RED BLUE METHODS
+# Remember the reason ww havwe color as an argument is so that we can get the color through the current player when we are checking if the player has won 
