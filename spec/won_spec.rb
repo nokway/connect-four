@@ -50,7 +50,7 @@ describe WonGame do
         board.place('Red', 0, 3)
         board.place('Red', 0, 2)
 
-        expect(game_won_column.won_column?('Red', 0, board.board_array)).to eq true
+        expect(game_won_column.won_column_red?(board.board_array)).to eq true
       end
     end
   end
