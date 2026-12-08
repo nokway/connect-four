@@ -9,12 +9,12 @@ describe WonGame do
     let(:board) { BoardClass.new }
     context 'when second row has 4 red in a row ' do
       it 'returns true' do
-        board.place('Red', 2, 2)
-        board.place('Red', 2, 3)
+        board.place('Red', 0, 4)
+        board.place('Red', 1, 4)
         board.place('Red', 2, 4)
-        board.place('Red', 2, 5)
+        board.place('Red', 3, 4)
 
-        expect(game_won_row.won_row_red?(board.board_array)).to eq(true)
+        expect(game_won_row.won_row_red?(board.board_array, 4)).to eq(true)
       end
     end
 

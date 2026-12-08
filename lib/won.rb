@@ -2,11 +2,14 @@
 
 # Class determining whether game won or not
 class WonGame
-  def won_row_red?(board_array)
-    case board_array
-    in [*, [*, 'Red', 'Red', 'Red', 'Red', *], *]
-      true
+  def won_row_red?(board_array, row_number)
+    # see if there is a match for any n
+    # In each nested [] with indexes 0 to 3
+    # see if that items [][this value] is equal to red
+    board_array.each_with_index do |key, index|
+      return true if [0, 1, 2, 3].include?(index) && (key[row_number] == 'Red')
     end
+    false
   end
 
   def won_row_blue?(board_array)

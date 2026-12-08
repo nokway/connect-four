@@ -9,6 +9,10 @@ class PlayerClass
     @current_player_id = 0
   end
 
+  def input
+    gets.chomp
+  end
+
   def current_player
     players[current_player_id][0]
   end

@@ -1,4 +1,5 @@
 require_relative '../lib/player'
+require_relative '../lib/game'
 
 describe GameClass do
   describe '#gameloop' do
@@ -7,7 +8,7 @@ describe GameClass do
       let(:player) { instance_double(PlayerClass) }
 
       before do
-        allow(player).to receive(:get_input).and_return([0, 0], [2, 1], [0, 1], [2, 2], [0, 2], [2, 3], [0, 3])
+        allow(player).to receive(:input).and_return([0, 0], [2, 1], [0, 1], [2, 2], [0, 2], [2, 3], [0, 3])
       end
       it 'displays won' do
         game_won.play
