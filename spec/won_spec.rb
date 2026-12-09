@@ -14,7 +14,7 @@ describe WonGame do
         board.place('Red', 2, 4)
         board.place('Red', 3, 4)
 
-        expect(game_won_row.won_row?('Red', board.board_array, 4)).to eq(true)
+        expect(game_won_row.won_row?('Red', board.board_array)).to eq(true)
       end
     end
 
