@@ -30,15 +30,25 @@ class GameClass
     end
   end
 
+  def all_taken?
+    board_manager.board_array.all? do |v|
+      v.all? { |item| %w[Red Blue].include?(item) }
+    end
+  end
+
   def play # rubocop:disable Metrics/AbcSize
-    until won_any?(player_manager.current_player, board_manager)
+    until won_any?(player_manager.current_player, board_manager) || all_taken?
       board_manager.display(board_manager.board_array)
       p board_manager.board_array
       choice = handle_input
       board_manager.place(player_manager.current_player, choice[0], choice[1], board_manager.board_array)
       player_manager.switch_players
     end
-    puts "#{player_manager.current_player} won"
+    if won_any?(player_manager.current_player, board_manager)
+      puts "#{player_manager.current_player} won"
+    else
+      puts 'board was full'
+    end
   end
 end
 
