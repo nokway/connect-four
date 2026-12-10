@@ -23,20 +23,45 @@ class BoardClass
     true
   end
 
-  def display(board_array)
-    5.downto(0) do |y|
-      board_array.each_with_index do |array, index|
-        print " #{array[y]}"
-      end
-      puts '\n'
+  def take_y_zero(board_array)
+    new_arr = []
+    board_array.each do |v|
+      new_arr.push(v[0])
     end
+    new_arr
+  end
 
-    # display all elements in board array who have y value 5
-    # new line
-    # display all elemtns who have y value 4
-    # downto 0
+  def transform_y_array(new_arr)
+    clone = new_arr.clone
+    clone.each_with_index do |v, i|
+      clone[i] = i if v != 'Red' && v != 'Blue'
+    end
+    clone
+  end
+
+  def add_y_to_beginning(board_array, clone)
+    display_clone = board_array.clone
+    clone.each_with_index do |v, i|
+      display_clone[i][0] = v
+    end
+    display_clone
+  end
+
+  def display(board_array)
+    new_arr = take_y_zero(board_array)
+    clone = transform_y_array(new_arr)
+
+    new_b = add_y_to_beginning(board_array, clone)
+
+    # from 5 down to 0
+    # from 0 to 6
+    # puts the current row
+    # puts newline
+    5.downto(0) do |row|
+      (0..6).each do |x|
+        print "    #{new_b[x][row]} "
+      end
+      p '\n'
+    end
   end
 end
-
-newBoard = BoardClass.new
-newBoard.display(newBoard.board_array)
