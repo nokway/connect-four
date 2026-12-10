@@ -24,14 +24,13 @@ class GameClass
     loop do
       input = player_manager.input
 
-      return input if board_manager.valid_move?(input[0], input[1], board_manager.board_array) == true
+      return input if board_manager.valid_move?(input[0], input[1], board_manager.board_array, input) == true
 
       next
     end
   end
 
   def play # rubocop:disable Metrics/AbcSize
-    byebug
     until won_any?(player_manager.current_player, board_manager)
       board_manager.display(board_manager.board_array)
       choice = handle_input

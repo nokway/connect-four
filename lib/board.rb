@@ -15,12 +15,16 @@ class BoardClass
     board_array[x_val][y_val] = color
   end
 
-  def valid_move?(x_val, y_val, board_array)
-    p board_array
-    # return false if %w[Red Blue].any? { |v| board_array[x_val][y_val] = v }
+  def valid_move?(x_val, y_val, board_array, input_array)
+    return false unless x_val && y_val
+
     return false if %w[Red Blue].include?(board_array[x_val][y_val])
 
-    true
+    case input_array
+    in [Integer, Integer]
+      true
+    end
+    # return false if %w[Red Blue].any? { |v| board_array[x_val][y_val] = v }
   end
 
   def take_y_zero(board_array)
