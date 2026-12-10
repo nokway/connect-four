@@ -33,6 +33,7 @@ class GameClass
   def play # rubocop:disable Metrics/AbcSize
     until won_any?(player_manager.current_player, board_manager)
       board_manager.display(board_manager.board_array)
+      p board_manager.board_array
       choice = handle_input
       board_manager.place(player_manager.current_player, choice[0], choice[1], board_manager.board_array)
       player_manager.switch_players

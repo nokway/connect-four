@@ -11,12 +11,12 @@ describe GameClass do
         game_won.board_manager.place('Red', 1, 3)
         game_won.board_manager.place('Red', 1, 4)
         game_won.board_manager.place('Red', 1, 5)
-        expect(game_won).to receive(:puts).with("Red won")
+        expect(game_won).to receive(:puts).with('Red won')
         game_won.play
-
       end
     end
   end
 end
 
-
+# TODO: Add handling for if all the positions on the board are filled
+# Todo: Förbättra display method
