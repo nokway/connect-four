@@ -23,14 +23,17 @@ class GameClass
   def handle_input
     loop do
       input = player_manager.input
-      return input if board_manager.valid_move?(input[0], input[1]) == true
+
+      return input if board_manager.valid_move?(input[0], input[1], board_manager.board_array) == true
 
       next
     end
   end
 
-  def play
+  def play # rubocop:disable Metrics/AbcSize
+    byebug
     until won_any?(player_manager.current_player, board_manager)
+      board_manager.display(board_manager.board_array)
       choice = handle_input
       board_manager.place(player_manager.current_player, choice[0], choice[1], board_manager.board_array)
       player_manager.switch_players
@@ -39,17 +42,5 @@ class GameClass
   end
 end
 
-# should we have won any red or won any current player, in which case we would get the color itself manually throught he player id
-# def play
-# get input
-# Check validity
-# Place
-# switch players
-# Repeat untill won
-#
-
-# end
-
-
-# TODO:
-# Remember the reason ww havwe color as an argument is so that we can get the color through the current player when we are checking if the player has won 
+newgame = GameClass.new
+newgame.play

@@ -10,7 +10,7 @@ class PlayerClass
   end
 
   def input
-    gets.chomp
+    gets.chomp.split.map(&:to_i)
   end
 
   def current_player
@@ -18,6 +18,10 @@ class PlayerClass
   end
 
   def switch_players
-    players[1 - current_player_id][0]
+    self.current_player_id = 1 - current_player_id
   end
 end
+
+new_class = PlayerClass.new
+new_class.switch_players
+p new_class.current_player
